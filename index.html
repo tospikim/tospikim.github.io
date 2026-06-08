@@ -11,18 +11,15 @@
 body{background:var(--ink);color:var(--fg);font-family:var(--body);min-height:100vh}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 10% 5%,rgba(0,245,212,.05) 0,transparent 60%),radial-gradient(ellipse 50% 60% at 90% 90%,rgba(139,92,246,.06) 0,transparent 60%);pointer-events:none;z-index:0}
 .page{max-width:1000px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
-/* HEADER */
 .hdr{padding:24px 0 20px;margin-bottom:22px;border-bottom:1px solid var(--wire2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hdr-l{display:flex;align-items:center;gap:14px}
 .hdr-ico{width:44px;height:44px;border:1.5px solid var(--cyan);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(0,245,212,.07);flex-shrink:0}
 .hdr-title{font-family:var(--display);font-size:18px;font-weight:800}
 .hdr-sub{font-size:11px;color:var(--fg3);margin-top:2px;font-family:var(--mono)}
 .hdr-tag{font-family:var(--mono);font-size:10px;padding:4px 11px;border:1px solid rgba(0,245,212,.25);border-radius:20px;color:var(--cyan);background:rgba(0,245,212,.06)}
-/* TABS */
 .tabs{display:flex;gap:3px;background:var(--ink2);border:1px solid var(--wire);border-radius:12px;padding:4px;margin-bottom:18px}
 .tab{flex:1;padding:9px 12px;border:none;border-radius:8px;font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;color:var(--fg2);background:transparent;transition:.15s}
 .tab.on{background:var(--ink4);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.4)}
-/* SEARCH */
 .sp{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;padding:20px;margin-bottom:16px}
 .srow{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}
 .srow input{flex:1;min-width:190px;padding:11px 15px;background:var(--ink3);border:1.5px solid var(--wire2);border-radius:10px;font-family:var(--mono);font-size:13px;color:var(--fg);outline:none;transition:.18s}
@@ -30,16 +27,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .srow input::placeholder{color:var(--fg3)}
 .srow select{padding:11px 12px;background:var(--ink3);border:1.5px solid var(--wire2);border-radius:10px;font-family:var(--mono);font-size:12px;color:var(--fg);outline:none;cursor:pointer}
 .srow select option{background:var(--ink3)}
-.btn-go{padding:11px 26px;background:var(--cyan);color:#000;border:none;border-radius:10px;font-family:var(--display);font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:.3px}
-.btn-go:hover{background:#00e0c0;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,245,212,.25)}
-.btn-go:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-go{padding:11px 26px;background:var(--cyan);color:#000;border:none;border-radius:10px;font-family:var(--display);font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-go:hover{background:#00e0c0;transform:translateY(-1px)}
+.btn-go:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .ql{font-family:var(--mono);font-size:10px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{padding:5px 13px;background:var(--ink3);border:1px solid var(--wire2);border-radius:20px;font-size:11px;font-family:var(--mono);color:var(--fg2);cursor:pointer;transition:.12s;user-select:none}
+.chip{padding:5px 13px;background:var(--ink3);border:1px solid var(--wire2);border-radius:20px;font-size:11px;font-family:var(--mono);color:var(--fg2);cursor:pointer;transition:.12s}
 .chip:hover,.chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,212,.07)}
-/* MESSAGES */
 .err{display:none;border-radius:10px;padding:13px 16px;margin-bottom:14px;font-size:13px;line-height:1.65;background:rgba(240,90,126,.07);border:1px solid rgba(240,90,126,.3);color:var(--rose)}
-/* LOADING */
 .loading{display:none;padding:3rem 1rem;text-align:center}
 .loader{display:inline-block;position:relative;width:38px;height:38px;margin-bottom:12px}
 .loader::before,.loader::after{content:'';position:absolute;border-radius:50%;border-style:solid;animation:ping 1.2s ease-in-out infinite}
@@ -48,10 +43,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 @keyframes ping{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.15);opacity:.9}}
 .lt{font-family:var(--mono);font-size:12px;color:var(--fg3);letter-spacing:1px;margin-top:4px}
 .ls{margin-top:5px;font-size:11px;color:var(--fg3);min-height:18px;font-family:var(--mono)}
-/* RESULT */
 .result{display:none}
 .ts{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-bottom:12px}
-/* COIN CARD */
 .ct{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;padding:20px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .cm{flex:1;min-width:180px}
 .cn{font-family:var(--display);font-size:20px;font-weight:800}
@@ -66,39 +59,26 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .sp-r{background:rgba(240,90,126,.08);color:var(--rose);border:1px solid rgba(240,90,126,.2)}
 .cr{text-align:right;font-size:12px;color:var(--fg2);font-family:var(--mono)}
 .rnk{font-family:var(--display);font-size:18px;font-weight:800;color:var(--cyan)}
-/* SUPPLY INSIGHT */
 .si{border-radius:10px;padding:11px 15px;margin-bottom:10px;font-size:13px;line-height:1.7;color:var(--fg2)}
 .si-c{background:rgba(0,245,212,.04);border:1px solid rgba(0,245,212,.12)}
 .si-g{background:rgba(245,200,66,.04);border:1px solid rgba(245,200,66,.12)}
 .si-r{background:rgba(240,90,126,.04);border:1px solid rgba(240,90,126,.12)}
 .si-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;opacity:.7}
-/* METRICS */
 .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px;margin-bottom:10px}
 .mbox{background:var(--ink2);border:1px solid var(--wire);border-radius:10px;padding:10px;text-align:center}
 .ml{font-family:var(--mono);font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
 .mv{font-family:var(--display);font-size:13px;font-weight:700}
 .ms{font-family:var(--mono);font-size:9px;color:var(--fg3);margin-top:2px}
-/* TRADINGVIEW */
 .tvc{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;overflow:hidden;margin-bottom:10px}
 .tvh{font-family:var(--mono);font-size:10px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;padding:12px 16px 10px;border-bottom:1px solid var(--wire);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .pb-wrap{display:flex;gap:4px}
 .pb{padding:4px 10px;border:1px solid var(--wire2);border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--fg2);background:transparent;cursor:pointer;transition:.12s}
 .pb:hover,.pb.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,212,.07)}
 .tvw{height:460px;background:#131722}
-/* ANALYSIS GRID */
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
 .acard{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;padding:15px}
 .act{font-family:var(--mono);font-size:10px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-.tr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--wire);font-size:12px}
-.tr:last-child{border:none}
-.tn{color:var(--fg2)}
-.tv_v{font-weight:600;color:var(--fg)}
-.tag-g{font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(0,245,212,.1);color:var(--cyan);border:1px solid rgba(0,245,212,.2)}
-.tag-r{font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(240,90,126,.1);color:var(--rose);border:1px solid rgba(240,90,126,.2)}
-.tag-y{font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(245,200,66,.1);color:var(--gold);border:1px solid rgba(245,200,66,.2)}
-.tag-n{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--ink4);color:var(--fg2)}
 .ait{font-size:12px;color:var(--fg2);line-height:1.75}
-/* SCORES */
 .scores{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;padding:16px;margin-bottom:10px}
 .sct{font-family:var(--mono);font-size:10px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
 .sr{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
@@ -106,7 +86,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .sb{flex:1;height:5px;background:var(--ink4);border-radius:3px;overflow:hidden}
 .sf{height:100%;border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1)}
 .sv{font-family:var(--mono);font-size:11px;min-width:40px;text-align:right;color:var(--fg2)}
-/* VERDICT */
 .verd{border-radius:14px;padding:20px;margin-bottom:10px;position:relative;overflow:hidden}
 .verd::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .v-buy{background:var(--ink2);border:2px solid rgba(0,245,212,.2)}.v-buy::before{background:linear-gradient(90deg,var(--cyan),var(--sky))}
@@ -124,7 +103,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .ll{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-bottom:4px}
 .lval{font-family:var(--display);font-size:16px;font-weight:800}
 .lpct{font-family:var(--mono);font-size:10px;color:var(--fg3);margin-top:2px}
-/* BURN LIST */
 .bh{background:var(--ink2);border:1px solid var(--wire);border-radius:14px;padding:20px;margin-bottom:14px}
 .bt{font-family:var(--display);font-size:15px;font-weight:800;margin-bottom:5px}
 .bsub{font-size:12px;color:var(--fg2);line-height:1.6;margin-bottom:14px}
@@ -141,8 +119,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .bc.circulating::before{background:linear-gradient(90deg,var(--violet),var(--sky))}
 .bc:hover{border-color:var(--wire2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .bc-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-.bc-ico{font-size:22px}
-.bc-nm{font-family:var(--display);font-size:13px;font-weight:700}
+.bc-ico{font-size:22px}.bc-nm{font-family:var(--display);font-size:13px;font-weight:700}
 .bc-sy{font-family:var(--mono);font-size:10px;color:var(--fg2);margin-top:1px}
 .bc-badge{margin-left:auto;font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:20px;font-weight:700;background:var(--ink4);color:var(--fg2);border:1px solid var(--wire2)}
 .bc-desc{font-size:11px;color:var(--fg2);line-height:1.5;margin-bottom:7px}
@@ -154,7 +131,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .rh{background:rgba(240,90,126,.06);color:var(--rose);border:1px solid rgba(240,90,126,.15)}
 .bc-btn{width:100%;padding:8px;background:rgba(0,245,212,.05);border:1px solid rgba(0,245,212,.14);border-radius:8px;color:var(--cyan);font-size:11px;font-family:var(--mono);cursor:pointer;transition:.12s;text-align:center}
 .bc-btn:hover{background:rgba(0,245,212,.1)}
-/* DISC */
 .disc{font-size:11px;color:var(--fg3);margin-top:16px;margin-bottom:20px;padding:10px 14px;background:var(--ink2);border:1px solid var(--wire);border-radius:10px;line-height:1.6;font-family:var(--mono)}
 @media(max-width:600px){.ct{flex-direction:column}.cr{text-align:left}.metrics{grid-template-columns:repeat(2,1fr)}.lvls{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
@@ -169,7 +145,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       <div class="hdr-sub">AI · CoinMarketCap · TradingView · Teknik & Temel Analiz</div>
     </div>
   </div>
-  <span class="hdr-tag">v6.0 — tospikim</span>
+  <span class="hdr-tag">v6.1 — Gemini AI</span>
 </div>
 
 <div class="tabs">
@@ -199,7 +175,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <div id="tab-burnlist" style="display:none">
   <div class="bh">
     <div class="bt">🔥 Yakım, Buyback & Azalan Dolaşım Coinleri</div>
-    <div class="bsub">Deflasyonist arz, yakım programı, buyback veya kilit mekanizmasına sahip projeler. Analiz için butona tıklayın.</div>
+    <div class="bsub">Deflasyonist arz, yakım programı, buyback veya kilit mekanizmasına sahip projeler.</div>
     <div class="bfil">
       <button class="bf on" onclick="flt('all',this)">Tümü</button>
       <button class="bf" onclick="flt('halving',this)">🟡 Halving</button>
@@ -212,10 +188,12 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
   </div>
 </div>
 
-<div class="disc">⚠️ Yatırım tavsiyesi değildir. Kripto piyasaları yüksek risk taşır. Veriler AI + web araması ile toplanır. DYOR.</div>
+<div class="disc">⚠️ Yatırım tavsiyesi değildir. Kripto piyasaları yüksek risk taşır. DYOR.</div>
 </div>
 
 <script>
+const GEMINI_KEY = 'AIzaSyAQ.Ab8RN6I_EHR8g7_BXIq-dEGKlTwCBm34Rc5yrWhKsN_cYw6v6g';
+
 const QUICK=[
   {n:'Bitcoin',s:'BTC',tv:'BTCUSDT'},{n:'Ethereum',s:'ETH',tv:'ETHUSDT'},
   {n:'Hyperliquid',s:'HYPE',tv:'HYPEUSDT'},{n:'BNB',s:'BNB',tv:'BNBUSDT'},
@@ -231,28 +209,25 @@ const QUICK=[
 ];
 
 const BURN=[
-  {id:'Bitcoin',sy:'BTC',ico:'₿',t:'halving',tl:'Halving',d:'21M sabit max. Her 4 yılda halving. 2024: 3.125 BTC/blok. 2140\'da son coin.',st:['Max: 21M','%94+ dolaşım','2028 halving'],r:'rl',rl:'Düşük Risk — En güçlü arz modeli'},
-  {id:'Litecoin',sy:'LTC',ico:'Ł',t:'halving',tl:'Halving',d:'84M max. 2023 halving: 6.25→3.125 LTC.',st:['Max: 84M','%99 dolaşım','2027 halving'],r:'rl',rl:'Düşük Risk'},
-  {id:'Ethereum',sy:'ETH',ico:'Ξ',t:'deflationary',tl:'EIP-1559',d:'Her işlem base fee\'i yakılır. Merge sonrası emisyon %88 düştü.',st:['~800K ETH/yıl','PoS düşük emisyon'],r:'rl',rl:'Düşük Risk'},
+  {id:'Bitcoin',sy:'BTC',ico:'₿',t:'halving',tl:'Halving',d:'21M sabit max. Her 4 yılda halving. 2024: 3.125 BTC/blok.',st:['Max: 21M','%94+ dolaşım','2028 halving'],r:'rl',rl:'Düşük Risk'},
+  {id:'Litecoin',sy:'LTC',ico:'Ł',t:'halving',tl:'Halving',d:'84M max. 2023 halving: 6.25→3.125 LTC.',st:['Max: 84M','%99 dolaşım'],r:'rl',rl:'Düşük Risk'},
+  {id:'Ethereum',sy:'ETH',ico:'Ξ',t:'deflationary',tl:'EIP-1559',d:'Her işlem base fee\'i yakılır. Merge sonrası emisyon %88 düştü.',st:['~800K ETH/yıl','PoS emisyon'],r:'rl',rl:'Düşük Risk'},
   {id:'Avalanche',sy:'AVAX',ico:'▲',t:'deflationary',tl:'%100 Gas Yakım',d:'Tüm işlem ücretleri yakılır. 720M max.',st:['Max: 720M','%100 gas yakım'],r:'rl',rl:'Düşük Risk'},
-  {id:'MakerDAO',sy:'MKR',ico:'M',t:'deflationary',tl:'Protokol Yakım',d:'DAI faiz geliri → MKR satın al → yak.',st:['Sürekli yakım','DAI faiz=yakım'],r:'rl',rl:'Düşük Risk'},
-  {id:'Aave',sy:'AAVE',ico:'A',t:'deflationary',tl:'Buyback+Yakım',d:'Protokol geliri AAVE buyback+burn. Safety Module.',st:['Max: 16M','Buyback+burn'],r:'rl',rl:'Düşük Risk'},
-  {id:'GMX',sy:'GMX',ico:'G',t:'deflationary',tl:'Fee Redistribution',d:'Ücretler staker\'lara. %30+ staking. 13.25M max.',st:['Max: 13.25M','%30+ staking'],r:'rm',rl:'Orta Risk'},
-  {id:'BNB',sy:'BNB',ico:'B',t:'burn',tl:'Quarterly Burn',d:'Her çeyrek buyback+burn. Auto-Burn. Hedef: 100M.',st:['Hedef: 100M BNB','Auto-Burn aktif'],r:'rl',rl:'Düşük Risk'},
-  {id:'Injective',sy:'INJ',ico:'I',t:'burn',tl:'Haftalık %60 Yakım',d:'Her hafta gelirin %60\'ı buyback+burn. 100M max.',st:['Max: 100M INJ','%60 gelir yakımı'],r:'rl',rl:'Düşük Risk'},
-  {id:'Uniswap',sy:'UNI',ico:'U',t:'burn',tl:'Fee Switch Olası',d:'1B max, vesting bitti. Fee switch onaylanırsa buyback.',st:['Max: 1B UNI','Fee switch olası'],r:'rm',rl:'Orta Risk'},
-  {id:'Jupiter',sy:'JUP',ico:'J',t:'burn',tl:'130M Yakım',d:'Kasım 2025\'te 130M JUP yakıldı. Net-zero plan.',st:['130M yakıldı','Net-zero plan'],r:'rm',rl:'Orta Risk'},
-  {id:'Shiba Inu',sy:'SHIB',ico:'🐕',t:'burn',tl:'Burn Portal',d:'Shibarium gas + Burn Portal ile sürekli yakım.',st:['Shibarium yakım','Burn Portal aktif'],r:'rh',rl:'Yüksek Risk'},
-  {id:'Hyperliquid',sy:'HYPE',ico:'H',t:'circulating',tl:'Azalan Dolaşım',d:'%99 ücret → günlük HYPE buyback. 37M+ yakıldı. %41.8 stake. 2025-2027 vesting riski.',st:['~$1M/gün buyback','37M+ yakıldı','%41.8 stake'],r:'rm',rl:'Orta Risk — Vesting dikkat'},
+  {id:'MakerDAO',sy:'MKR',ico:'M',t:'deflationary',tl:'Protokol Yakım',d:'DAI faiz geliri → MKR satın al → yak.',st:['Sürekli yakım'],r:'rl',rl:'Düşük Risk'},
+  {id:'Aave',sy:'AAVE',ico:'A',t:'deflationary',tl:'Buyback+Yakım',d:'Protokol geliri AAVE buyback+burn.',st:['Max: 16M','Buyback+burn'],r:'rl',rl:'Düşük Risk'},
+  {id:'BNB',sy:'BNB',ico:'B',t:'burn',tl:'Quarterly Burn',d:'Her çeyrek buyback+burn. Hedef: 100M BNB.',st:['Hedef: 100M','Auto-Burn'],r:'rl',rl:'Düşük Risk'},
+  {id:'Injective',sy:'INJ',ico:'I',t:'burn',tl:'Haftalık %60 Yakım',d:'Haftalık gelirin %60\'ı buyback+burn. 100M max.',st:['Max: 100M INJ','%60 yakım'],r:'rl',rl:'Düşük Risk'},
+  {id:'Uniswap',sy:'UNI',ico:'U',t:'burn',tl:'Fee Switch Olası',d:'1B max, vesting bitti. Fee switch onaylanırsa buyback.',st:['Max: 1B UNI'],r:'rm',rl:'Orta Risk'},
+  {id:'Jupiter',sy:'JUP',ico:'J',t:'burn',tl:'130M Yakım',d:'130M JUP yakıldı. Net-zero emisyon planı.',st:['130M yakıldı'],r:'rm',rl:'Orta Risk'},
+  {id:'Hyperliquid',sy:'HYPE',ico:'H',t:'circulating',tl:'Azalan Dolaşım',d:'%99 ücret → günlük HYPE buyback. 37M+ yakıldı. %41.8 stake.',st:['~$1M/gün buyback','37M+ yakıldı'],r:'rm',rl:'Orta Risk — Vesting dikkat'},
   {id:'Curve',sy:'CRV',ico:'C',t:'circulating',tl:'veCRV Kilit',d:'4 yıla kadar veCRV kilidi. %40+ kilitli.',st:['4 yıl kilit','%40+ kilitli'],r:'rh',rl:'Yüksek Risk'},
-  {id:'Pendle',sy:'PENDLE',ico:'P',t:'circulating',tl:'vePENDLE Kilit',d:'vePENDLE kilidi büyük miktarı dolaşımdan çıkarır.',st:['vePENDLE lock','2026 terminal'],r:'rm',rl:'Orta Risk'},
-  {id:'Chainlink',sy:'LINK',ico:'L',t:'limited',tl:'Sınırlı Arz',d:'1B max. Staking v0.2 ile kilitlendi. CCIP büyümesi.',st:['Max: 1B LINK','Staking v0.2'],r:'rl',rl:'Düşük Risk'},
-  {id:'Cardano',sy:'ADA',ico:'₳',t:'limited',tl:'Sınırlı Arz',d:'45B max. Staking ödülleri rezervden. %60+ staking.',st:['Max: 45B ADA','%60+ staking'],r:'rl',rl:'Düşük Risk'},
-  {id:'Render Network',sy:'RNDR',ico:'R',t:'deflationary',tl:'AI Render Yakım',d:'GPU render işlemleri RNDR yakar. AI talebi artar.',st:['AI render talebi','Solana tabanlı'],r:'rm',rl:'Orta Risk'},
+  {id:'Pendle',sy:'PENDLE',ico:'P',t:'circulating',tl:'vePENDLE Kilit',d:'vePENDLE kilidi büyük miktarı dolaşımdan çıkarır.',st:['vePENDLE lock'],r:'rm',rl:'Orta Risk'},
+  {id:'Chainlink',sy:'LINK',ico:'L',t:'limited',tl:'Sınırlı Arz',d:'1B max. Staking v0.2 ile kilitlendi.',st:['Max: 1B LINK','Staking v0.2'],r:'rl',rl:'Düşük Risk'},
+  {id:'Cardano',sy:'ADA',ico:'₳',t:'limited',tl:'Sınırlı Arz',d:'45B max. Staking %60+.',st:['Max: 45B ADA','%60+ staking'],r:'rl',rl:'Düşük Risk'},
+  {id:'Render Network',sy:'RNDR',ico:'R',t:'deflationary',tl:'AI Render Yakım',d:'GPU render işlemleri RNDR yakar.',st:['AI render talebi'],r:'rm',rl:'Orta Risk'},
 ];
 
 var tvSym='BTCUSDT';
-var tvWidget=null;
 
 window.addEventListener('DOMContentLoaded',function(){
   var ch=document.getElementById('chips');
@@ -320,43 +295,18 @@ function loadTV(sym,interval){
   var container=document.getElementById('tv-widget-inner');
   if(!container)return;
   container.innerHTML='';
-  if(window.TradingView){
+  var s=document.createElement('script');
+  s.src='https://s3.tradingview.com/tv.js';
+  s.onload=function(){
     new TradingView.widget({
-      container_id:'tv-widget-inner',
-      autosize:true,
-      symbol:'BINANCE:'+sym,
-      interval:interval,
-      timezone:'Europe/Istanbul',
-      theme:'dark',
-      style:'1',
-      locale:'tr',
-      toolbar_bg:'#131722',
-      enable_publishing:false,
-      hide_top_toolbar:false,
-      save_image:false,
+      container_id:'tv-widget-inner',autosize:true,
+      symbol:'BINANCE:'+sym,interval:interval,
+      timezone:'Europe/Istanbul',theme:'dark',style:'1',locale:'tr',
+      toolbar_bg:'#131722',enable_publishing:false,save_image:false,
       studies:['RSI@tv-basicstudies','MACD@tv-basicstudies','BB@tv-basicstudies']
     });
-  } else {
-    var s=document.createElement('script');
-    s.src='https://s3.tradingview.com/tv.js';
-    s.onload=function(){
-      new TradingView.widget({
-        container_id:'tv-widget-inner',
-        autosize:true,
-        symbol:'BINANCE:'+sym,
-        interval:interval,
-        timezone:'Europe/Istanbul',
-        theme:'dark',
-        style:'1',
-        locale:'tr',
-        toolbar_bg:'#131722',
-        enable_publishing:false,
-        save_image:false,
-        studies:['RSI@tv-basicstudies','MACD@tv-basicstudies','BB@tv-basicstudies']
-      });
-    };
-    document.head.appendChild(s);
-  }
+  };
+  document.head.appendChild(s);
 }
 
 function setPeriod(interval,btn){
@@ -382,22 +332,33 @@ async function analyze(){
   var si=0;var stEl=document.getElementById('loadStep');
   var iv=setInterval(function(){stEl.textContent=steps[si%steps.length];si++;},1700);
 
+  var prompt='Sen bir kripto para analistisin. Türkçe yanıt ver.\n'+
+    name+' coinini '+vs+' cinsinden analiz et.\n'+
+    '1. coinmarketcap.com\'dan güncel fiyat, mcap, hacim, dolaşım arzı, max arz, ATH, sıralama bul\n'+
+    '2. Yakım/halving/buyback/vesting/dolaşım değişimi araştır\n'+
+    '3. RSI, MACD, trend, Bollinger, SMA20/50/200 teknik analizi yap\n'+
+    '4. Son haberler ve proje durumunu değerlendir\n'+
+    '5. Net alım/satım seviyeleri belirle\n\n'+
+    'SADECE JSON döndür, başka hiçbir şey yazma:\n'+
+    '{"name":"","symbol":"","price":0,"price_str":"","change_24h":0,"change_7d":0,"volume_24h":"","market_cap":"","rank":0,"circulating":"","max_supply":"","ath":"","atl":"","ath_dist":0,"supply_type":"halving|deflationary|burn|limited|circulating_decrease|inflationary|neutral","supply_label":"","supply_score":0,"rsi":0,"rsi_label":"","macd":"Yükseliş|Düşüş","trend":"YÜKSELİŞ|DÜŞÜŞ|YAN","bollinger":"Alt Band|Orta|Üst Band","sma20_rel":"Üzeri|Altı","sma50_rel":"Üzeri|Altı","sma200_rel":"Üzeri|Altı|Veri yok","golden_cross":null,"tech_score":0,"supply_analysis":"","fundamental_analysis":"","technical_analysis":"","overall_verdict":"GÜÇLÜ ALIM|ALIM|BEKLE|KÂR AL|SATIL|UZAK DUR","verdict_class":"buy|sell|hold|wait","verdict_text":"","buy1":0,"buy2":0,"sell1":0,"sell2":0,"overall_score":0,"sources":[]}';
+
   try{
-    var res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','anthropic-dangerous-request-allow-browser':'true'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:1000,
-        tools:[{type:'web_search_20250305',name:'web_search'}],
-        system:'Kripto para analisti olarak Türkçe yanıt ver.\n1. coinmarketcap.com\'dan güncel fiyat, mcap, hacim, dolaşım arzı, max arz, ATH, sıralama bul\n2. Yakım/halving/buyback/vesting/dolaşım değişimi araştır\n3. RSI, MACD, trend, Bollinger, SMA20/50/200 teknik analizi yap\n4. Proje haberleri, ekosistem değerlendir\n5. Net alım/satım seviyeleri belirle\n\nYALNIZCA JSON döndür:\n{"name":"","symbol":"","price":0,"price_str":"","change_24h":0,"change_7d":0,"volume_24h":"","market_cap":"","rank":0,"circulating":"","max_supply":"","ath":"","atl":"","ath_dist":0,"supply_type":"halving|deflationary|burn|limited|circulating_decrease|inflationary|neutral","supply_label":"","supply_score":0,"rsi":0,"rsi_label":"","macd":"Yükseliş|Düşüş","trend":"YÜKSELİŞ|DÜŞÜŞ|YAN","bollinger":"Alt Band|Orta|Üst Band","sma20_rel":"Üzeri|Altı","sma50_rel":"Üzeri|Altı","sma200_rel":"Üzeri|Altı|Veri yok","golden_cross":null,"tech_score":0,"supply_analysis":"","fundamental_analysis":"","technical_analysis":"","overall_verdict":"GÜÇLÜ ALIM|ALIM|BEKLE|KÂR AL|SATIL|UZAK DUR","verdict_class":"buy|sell|hold|wait","verdict_text":"","buy1":0,"buy2":0,"sell1":0,"sell2":0,"overall_score":0,"sources":[]}',
-        messages:[{role:'user',content:name+' coinini analiz et. '+vs+' cinsinden belirt. Güncel web verisi kullan.'}]
-      })
-    });
-    if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error(e&&e.error?e.error.message:'HTTP '+res.status);}
+    var res=await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+GEMINI_KEY,
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          contents:[{parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.3,maxOutputTokens:2048}
+        })
+      }
+    );
+    if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error((e.error&&e.error.message)||'HTTP '+res.status);}
     var data=await res.json();
-    var txt=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
-    var m=txt.match(/\{[\s\S]*\}/);
+    var txt=data.candidates[0].content.parts[0].text;
+    var cleaned=txt.replace(/```json/g,'').replace(/```/g,'').trim();
+    var m=cleaned.match(/\{[\s\S]*\}/);
     if(!m)throw new Error('Yanıt ayrıştırılamadı. Tekrar deneyin.');
     clearInterval(iv);
     document.getElementById('loadBox').style.display='none';
@@ -426,7 +387,7 @@ function render(a,vs,inputName){
   var siCls=a.supply_type==='inflationary'?'si-r':a.supply_type==='neutral'?'si-g':'si-c';
 
   document.getElementById('resultBox').innerHTML=
-'<div class="ts">AI + Web Arama · '+(a.sources||['CMC','CoinGecko']).join(' · ')+' · '+new Date().toLocaleString('tr-TR')+'</div>'+
+'<div class="ts">Gemini AI Analizi · '+(a.sources||['CMC','CoinGecko']).join(' · ')+' · '+new Date().toLocaleString('tr-TR')+'</div>'+
 '<div class="ct">'+
 '<div style="width:48px;height:48px;border-radius:50%;background:var(--ink4);border:2px solid var(--wire2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;font-family:var(--display);color:var(--cyan)">'+(a.symbol||'?').charAt(0)+'</div>'+
 '<div class="cm">'+
@@ -442,9 +403,7 @@ function render(a,vs,inputName){
 '<div>ATH: '+(a.ath||'—')+' <span style="color:'+(athDist>-25?'var(--rose)':'var(--cyan)')+'">('+(pct(athDist))+')</span></div>'+
 (a.change_7d!=null?'<div>7G: <span style="color:'+(Number(a.change_7d)>=0?'var(--cyan)':'var(--rose)')+'">'+pct(a.change_7d)+'</span></div>':'')+
 '</div></div>'+
-
 '<div class="si '+siCls+'"><div class="si-lbl">🏭 Arz Mekanizması</div>'+(a.supply_analysis||'—')+'</div>'+
-
 '<div class="metrics">'+
 '<div class="mbox"><div class="ml">Dolaşım</div><div class="mv" style="font-size:11px">'+(a.circulating||'—')+'</div></div>'+
 '<div class="mbox"><div class="ml">Maks Arz</div><div class="mv" style="font-size:11px;color:'+(a.max_supply&&!String(a.max_supply).includes('ınır')?'var(--cyan)':'var(--rose)')+';">'+(a.max_supply||'—')+'</div></div>'+
@@ -457,26 +416,21 @@ function render(a,vs,inputName){
 '<div class="mbox"><div class="ml">SMA 200</div><div class="mv" style="font-size:11px;color:'+(a.sma200_rel==='Üzeri'?'var(--cyan)':a.sma200_rel==='Altı'?'var(--rose)':'var(--fg3)')+';">'+(a.sma200_rel||'—')+'</div><div class="ms">'+(a.golden_cross===true?'Altın Çapraz':a.golden_cross===false?'Ölüm Çaprazı':'')+'</div></div>'+
 '<div class="mbox"><div class="ml">ATH Uzaklık</div><div class="mv" style="color:'+(athDist>-25?'var(--rose)':'var(--cyan)')+';">'+(pct(athDist))+'</div></div>'+
 '</div>'+
-
 '<div class="tvc">'+
-'<div class="tvh">'+
-'<span>📈 TradingView Canlı — '+tvSym+' · RSI · MACD · Bollinger</span>'+
+'<div class="tvh"><span>📈 TradingView Canlı — '+tvSym+' · RSI · MACD · Bollinger</span>'+
 '<div class="pb-wrap">'+
 '<button class="pb" onclick="setPeriod(\'60\',this)">1s</button>'+
 '<button class="pb" onclick="setPeriod(\'240\',this)">4s</button>'+
 '<button class="pb on" onclick="setPeriod(\'D\',this)">1G</button>'+
 '<button class="pb" onclick="setPeriod(\'W\',this)">1H</button>'+
 '<button class="pb" onclick="setPeriod(\'M\',this)">1A</button>'+
-'</div>'+
-'</div>'+
+'</div></div>'+
 '<div class="tvw"><div id="tv-widget-inner" style="height:460px;"></div></div>'+
 '</div>'+
-
 '<div class="agrid">'+
 '<div class="acard"><div class="act">📊 Teknik Analiz</div><div class="ait">'+(a.technical_analysis||'—')+'</div></div>'+
 '<div class="acard"><div class="act">🔍 Temel Analiz & Haberler</div><div class="ait">'+(a.fundamental_analysis||'—')+'</div></div>'+
 '</div>'+
-
 '<div class="scores">'+
 '<div class="sct">⚡ Genel Analiz Skorları</div>'+
 '<div class="sr"><span class="sn">Arz yapısı kalitesi</span><div class="sb"><div class="sf" style="width:'+ssc+'%;background:'+(ssc>70?'var(--cyan)':ssc>40?'var(--gold)':'var(--rose)')+'"></div></div><span class="sv">'+ssc+'/100</span></div>'+
@@ -484,7 +438,6 @@ function render(a,vs,inputName){
 '<div class="sr"><span class="sn">ATH potansiyeli</span><div class="sb"><div class="sf" style="width:'+pot+'%;background:var(--violet)"></div></div><span class="sv">'+pot.toFixed(0)+'/100</span></div>'+
 '<div class="sr"><span class="sn" style="font-weight:700;color:var(--fg)">⚡ Genel skor</span><div class="sb"><div class="sf" style="width:'+sc+'%;background:'+(sc>70?'var(--cyan)':sc>45?'var(--gold)':'var(--rose)')+'"></div></div><span class="sv" style="font-size:13px;font-weight:700;color:var(--fg)">'+sc+'/100</span></div>'+
 '</div>'+
-
 '<div class="verd '+vClass+'">'+
 '<div class="vl">Analiz Sonucu & Sinyal</div>'+
 '<div class="vsig '+vsClass+'">'+(a.overall_verdict||'BEKLE')+'</div>'+
@@ -501,7 +454,9 @@ function render(a,vs,inputName){
   setTimeout(function(){loadTV(tvSym,'D');},300);
 }
 
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.activeElement===document.getElementById('coinInput'))analyze();});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&document.activeElement===document.getElementById('coinInput'))analyze();
+});
 </script>
 </body>
 </html>
