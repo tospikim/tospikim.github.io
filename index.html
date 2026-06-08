@@ -145,7 +145,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       <div class="hdr-sub">AI · CoinMarketCap · TradingView · Teknik & Temel Analiz</div>
     </div>
   </div>
-  <span class="hdr-tag">v6.1 — Gemini AI</span>
+  <span class="hdr-tag">v7.0 — Live</span>
 </div>
 
 <div class="tabs">
@@ -187,14 +187,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <div class="bgrid" id="burnGrid"></div>
   </div>
 </div>
-
 <div class="disc">⚠️ Yatırım tavsiyesi değildir. Kripto piyasaları yüksek risk taşır. DYOR.</div>
 </div>
 
 <script>
-const GEMINI_KEY = 'AIzaSyAQ.Ab8RN6I_EHR8g7_BXIq-dEGKlTwCBm34Rc5yrWhKsN_cYw6v6g';
+// Cloudflare Worker URL - CORS proxy
+var WORKER_URL = 'https://kripto-api.tospikim54.workers.dev/';
 
-const QUICK=[
+var QUICK=[
   {n:'Bitcoin',s:'BTC',tv:'BTCUSDT'},{n:'Ethereum',s:'ETH',tv:'ETHUSDT'},
   {n:'Hyperliquid',s:'HYPE',tv:'HYPEUSDT'},{n:'BNB',s:'BNB',tv:'BNBUSDT'},
   {n:'Solana',s:'SOL',tv:'SOLUSDT'},{n:'Chainlink',s:'LINK',tv:'LINKUSDT'},
@@ -208,7 +208,7 @@ const QUICK=[
   {n:'Polkadot',s:'DOT',tv:'DOTUSDT'},{n:'Shiba Inu',s:'SHIB',tv:'SHIBUSDT'}
 ];
 
-const BURN=[
+var BURN=[
   {id:'Bitcoin',sy:'BTC',ico:'₿',t:'halving',tl:'Halving',d:'21M sabit max. Her 4 yılda halving. 2024: 3.125 BTC/blok.',st:['Max: 21M','%94+ dolaşım','2028 halving'],r:'rl',rl:'Düşük Risk'},
   {id:'Litecoin',sy:'LTC',ico:'Ł',t:'halving',tl:'Halving',d:'84M max. 2023 halving: 6.25→3.125 LTC.',st:['Max: 84M','%99 dolaşım'],r:'rl',rl:'Düşük Risk'},
   {id:'Ethereum',sy:'ETH',ico:'Ξ',t:'deflationary',tl:'EIP-1559',d:'Her işlem base fee\'i yakılır. Merge sonrası emisyon %88 düştü.',st:['~800K ETH/yıl','PoS emisyon'],r:'rl',rl:'Düşük Risk'},
@@ -228,6 +228,7 @@ const BURN=[
 ];
 
 var tvSym='BTCUSDT';
+var tvScriptLoaded=false;
 
 window.addEventListener('DOMContentLoaded',function(){
   var ch=document.getElementById('chips');
@@ -295,9 +296,7 @@ function loadTV(sym,interval){
   var container=document.getElementById('tv-widget-inner');
   if(!container)return;
   container.innerHTML='';
-  var s=document.createElement('script');
-  s.src='https://s3.tradingview.com/tv.js';
-  s.onload=function(){
+  var doLoad=function(){
     new TradingView.widget({
       container_id:'tv-widget-inner',autosize:true,
       symbol:'BINANCE:'+sym,interval:interval,
@@ -306,7 +305,13 @@ function loadTV(sym,interval){
       studies:['RSI@tv-basicstudies','MACD@tv-basicstudies','BB@tv-basicstudies']
     });
   };
-  document.head.appendChild(s);
+  if(window.TradingView){doLoad();}
+  else{
+    var s=document.createElement('script');
+    s.src='https://s3.tradingview.com/tv.js';
+    s.onload=doLoad;
+    document.head.appendChild(s);
+  }
 }
 
 function setPeriod(interval,btn){
@@ -333,29 +338,25 @@ async function analyze(){
   var iv=setInterval(function(){stEl.textContent=steps[si%steps.length];si++;},1700);
 
   var prompt='Sen bir kripto para analistisin. Türkçe yanıt ver.\n'+
-    name+' coinini '+vs+' cinsinden analiz et.\n'+
-    '1. coinmarketcap.com\'dan güncel fiyat, mcap, hacim, dolaşım arzı, max arz, ATH, sıralama bul\n'+
-    '2. Yakım/halving/buyback/vesting/dolaşım değişimi araştır\n'+
-    '3. RSI, MACD, trend, Bollinger, SMA20/50/200 teknik analizi yap\n'+
-    '4. Son haberler ve proje durumunu değerlendir\n'+
-    '5. Net alım/satım seviyeleri belirle\n\n'+
-    'SADECE JSON döndür, başka hiçbir şey yazma:\n'+
+    name+' coinini '+vs+' cinsinden kapsamlı analiz et.\n'+
+    '1. Güncel fiyat, piyasa değeri, 24s hacim, dolaşım arzı, max arz, ATH, sıralama bilgilerini ver\n'+
+    '2. Arz mekanizmasını analiz et: yakım var mı, halving var mı, buyback var mı, vesting baskısı var mı, dolaşım artıyor mu azalıyor mu\n'+
+    '3. RSI, MACD, trend yönü, Bollinger band konumu, SMA20/50/200 teknik analizi yap\n'+
+    '4. Proje durumu, son haberler, ekosistem gelişmeleri değerlendir\n'+
+    '5. Spot için net alım ve satış seviyeleri belirle\n\n'+
+    'SADECE geçerli JSON döndür, başka hiçbir şey yazma:\n'+
     '{"name":"","symbol":"","price":0,"price_str":"","change_24h":0,"change_7d":0,"volume_24h":"","market_cap":"","rank":0,"circulating":"","max_supply":"","ath":"","atl":"","ath_dist":0,"supply_type":"halving|deflationary|burn|limited|circulating_decrease|inflationary|neutral","supply_label":"","supply_score":0,"rsi":0,"rsi_label":"","macd":"Yükseliş|Düşüş","trend":"YÜKSELİŞ|DÜŞÜŞ|YAN","bollinger":"Alt Band|Orta|Üst Band","sma20_rel":"Üzeri|Altı","sma50_rel":"Üzeri|Altı","sma200_rel":"Üzeri|Altı|Veri yok","golden_cross":null,"tech_score":0,"supply_analysis":"","fundamental_analysis":"","technical_analysis":"","overall_verdict":"GÜÇLÜ ALIM|ALIM|BEKLE|KÂR AL|SATIL|UZAK DUR","verdict_class":"buy|sell|hold|wait","verdict_text":"","buy1":0,"buy2":0,"sell1":0,"sell2":0,"overall_score":0,"sources":[]}';
 
   try{
-    var res=await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+GEMINI_KEY,
-      {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          contents:[{parts:[{text:prompt}]}],
-          generationConfig:{temperature:0.3,maxOutputTokens:2048}
-        })
-      }
-    );
-    if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error((e.error&&e.error.message)||'HTTP '+res.status);}
+    var res=await fetch(WORKER_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt:prompt})
+    });
+    if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error((e&&e.error)||'HTTP '+res.status);}
     var data=await res.json();
+    if(data.error)throw new Error(data.error);
+    if(!data.candidates||!data.candidates[0])throw new Error('AI yanıt vermedi. Tekrar deneyin.');
     var txt=data.candidates[0].content.parts[0].text;
     var cleaned=txt.replace(/```json/g,'').replace(/```/g,'').trim();
     var m=cleaned.match(/\{[\s\S]*\}/);
@@ -390,16 +391,11 @@ function render(a,vs,inputName){
 '<div class="ts">Gemini AI Analizi · '+(a.sources||['CMC','CoinGecko']).join(' · ')+' · '+new Date().toLocaleString('tr-TR')+'</div>'+
 '<div class="ct">'+
 '<div style="width:48px;height:48px;border-radius:50%;background:var(--ink4);border:2px solid var(--wire2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;font-family:var(--display);color:var(--cyan)">'+(a.symbol||'?').charAt(0)+'</div>'+
-'<div class="cm">'+
-'<div class="cn">'+(a.name||inputName)+'</div>'+
-'<div class="cs">'+(a.symbol||'')+'</div>'+
+'<div class="cm"><div class="cn">'+(a.name||inputName)+'</div><div class="cs">'+(a.symbol||'')+'</div>'+
 '<div class="cp">'+(a.price_str||fmt(price,vs))+'<span class="pill '+(chg>=0?'up':'dn')+'">'+pct(chg)+' 24s</span></div>'+
-'<div class="spill '+spCls+'">'+(a.supply_label||'—')+'</div>'+
-'</div>'+
-'<div class="cr">'+
-'<div class="rnk">#'+(a.rank||'—')+'</div>'+
-'<div>MCap: '+(a.market_cap||'—')+'</div>'+
-'<div>Hacim: '+(a.volume_24h||'—')+'</div>'+
+'<div class="spill '+spCls+'">'+(a.supply_label||'—')+'</div></div>'+
+'<div class="cr"><div class="rnk">#'+(a.rank||'—')+'</div>'+
+'<div>MCap: '+(a.market_cap||'—')+'</div><div>Hacim: '+(a.volume_24h||'—')+'</div>'+
 '<div>ATH: '+(a.ath||'—')+' <span style="color:'+(athDist>-25?'var(--rose)':'var(--cyan)')+'">('+(pct(athDist))+')</span></div>'+
 (a.change_7d!=null?'<div>7G: <span style="color:'+(Number(a.change_7d)>=0?'var(--cyan)':'var(--rose)')+'">'+pct(a.change_7d)+'</span></div>':'')+
 '</div></div>'+
@@ -416,30 +412,25 @@ function render(a,vs,inputName){
 '<div class="mbox"><div class="ml">SMA 200</div><div class="mv" style="font-size:11px;color:'+(a.sma200_rel==='Üzeri'?'var(--cyan)':a.sma200_rel==='Altı'?'var(--rose)':'var(--fg3)')+';">'+(a.sma200_rel||'—')+'</div><div class="ms">'+(a.golden_cross===true?'Altın Çapraz':a.golden_cross===false?'Ölüm Çaprazı':'')+'</div></div>'+
 '<div class="mbox"><div class="ml">ATH Uzaklık</div><div class="mv" style="color:'+(athDist>-25?'var(--rose)':'var(--cyan)')+';">'+(pct(athDist))+'</div></div>'+
 '</div>'+
-'<div class="tvc">'+
-'<div class="tvh"><span>📈 TradingView Canlı — '+tvSym+' · RSI · MACD · Bollinger</span>'+
+'<div class="tvc"><div class="tvh"><span>📈 TradingView Canlı — '+tvSym+'</span>'+
 '<div class="pb-wrap">'+
 '<button class="pb" onclick="setPeriod(\'60\',this)">1s</button>'+
 '<button class="pb" onclick="setPeriod(\'240\',this)">4s</button>'+
 '<button class="pb on" onclick="setPeriod(\'D\',this)">1G</button>'+
 '<button class="pb" onclick="setPeriod(\'W\',this)">1H</button>'+
 '<button class="pb" onclick="setPeriod(\'M\',this)">1A</button>'+
-'</div></div>'+
-'<div class="tvw"><div id="tv-widget-inner" style="height:460px;"></div></div>'+
-'</div>'+
+'</div></div><div class="tvw"><div id="tv-widget-inner" style="height:460px;"></div></div></div>'+
 '<div class="agrid">'+
 '<div class="acard"><div class="act">📊 Teknik Analiz</div><div class="ait">'+(a.technical_analysis||'—')+'</div></div>'+
 '<div class="acard"><div class="act">🔍 Temel Analiz & Haberler</div><div class="ait">'+(a.fundamental_analysis||'—')+'</div></div>'+
 '</div>'+
-'<div class="scores">'+
-'<div class="sct">⚡ Genel Analiz Skorları</div>'+
+'<div class="scores"><div class="sct">⚡ Genel Analiz Skorları</div>'+
 '<div class="sr"><span class="sn">Arz yapısı kalitesi</span><div class="sb"><div class="sf" style="width:'+ssc+'%;background:'+(ssc>70?'var(--cyan)':ssc>40?'var(--gold)':'var(--rose)')+'"></div></div><span class="sv">'+ssc+'/100</span></div>'+
 '<div class="sr"><span class="sn">Teknik momentum</span><div class="sb"><div class="sf" style="width:'+tsc+'%;background:var(--sky)"></div></div><span class="sv">'+tsc+'/100</span></div>'+
 '<div class="sr"><span class="sn">ATH potansiyeli</span><div class="sb"><div class="sf" style="width:'+pot+'%;background:var(--violet)"></div></div><span class="sv">'+pot.toFixed(0)+'/100</span></div>'+
 '<div class="sr"><span class="sn" style="font-weight:700;color:var(--fg)">⚡ Genel skor</span><div class="sb"><div class="sf" style="width:'+sc+'%;background:'+(sc>70?'var(--cyan)':sc>45?'var(--gold)':'var(--rose)')+'"></div></div><span class="sv" style="font-size:13px;font-weight:700;color:var(--fg)">'+sc+'/100</span></div>'+
 '</div>'+
-'<div class="verd '+vClass+'">'+
-'<div class="vl">Analiz Sonucu & Sinyal</div>'+
+'<div class="verd '+vClass+'"><div class="vl">Analiz Sonucu & Sinyal</div>'+
 '<div class="vsig '+vsClass+'">'+(a.overall_verdict||'BEKLE')+'</div>'+
 '<div class="vt">'+(a.verdict_text||'—')+'</div>'+
 '<div class="lvls">'+
